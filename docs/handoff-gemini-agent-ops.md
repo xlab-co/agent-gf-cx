@@ -72,11 +72,11 @@ Dan's words: *"I am driving claude out of everything, the brand is now just a 'v
 
 ## 4. The plan (order matters)
 
-### ⛔ Decision for Dan before step 2
-Removing the page doesn't have to remove the Mac mini watcher. Ask which:
+### ✅ Decided by Dan (2026-11-28): option (a), detach the domain only
+Removing the page doesn't have to remove the Mac mini watcher. Dan chose **(a)**, so don't ask again. In step 2, detach `agent.gf.cx` from the `agent-gfcx` Worker and **don't** delete the Worker, its cron, its secrets or the KV namespace. After the move, check that the watcher still runs (`npx wrangler tail agent-gfcx` around 05:00/09:00 UTC, or hit its `*.workers.dev` URL `/api/check`).
 
-- **(a) Detach the domain only (recommended).** The Worker keeps its cron and email alerts, reachable at its `*.workers.dev` URL or not at all. Retire it later with the `mcp-transactive` work.
-- **(b) Retire the watcher too.** Delete the Worker, its cron and its KV namespace (`1fb0d1fd40ef497d847b90f3791e7fea`). This can't be undone and the history is lost, so export `/api/history` first.
+- **(a) Detach the domain only (chosen).** The Worker keeps its cron and email alerts, reachable at its `*.workers.dev` URL or not at all. Retire it later with the `mcp-transactive` work.
+- **(b) Retire the watcher too (not chosen).** Delete the Worker, its cron and its KV namespace (`1fb0d1fd40ef497d847b90f3791e7fea`). This can't be undone and the history is lost, so export `/api/history` first.
 
 ### Step 1: let the Pages project answer to agent.gf.cx
 In `~/Code/claude.gf.cx/functions/_middleware.ts`, add `"agent.gf.cx"` to `ALLOWED_HOSTS` (keep `claude.gf.cx` for now; no redirect yet). Update the WHY comment.
