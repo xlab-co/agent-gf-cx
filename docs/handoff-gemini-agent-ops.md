@@ -206,6 +206,23 @@ A live version of the spend report: Anthropic vs Google, side by side.
   - Store the key with a `seed_gemini.py` that Dan runs in his own terminal, per memory `feedback_interactive_hidden_paste_secret_seeding_2026-06-20`.
 - **The cockpit only reads Claude Code session logs.** An honest *agent* cockpit also needs a Gemini usage source (`~/.gemini/`). Do that later.
 
+## 6a. "How is <agent> doing?": ask Dan for a rating (Dan's request, 2026-11-28)
+
+Dan wants to be **asked**, not left to remember. At the end of every substantial job, just before logging it, ask him one question:
+
+> **How is Gemini doing? (1–5, plus an optional word on why)**
+
+Use the vendor's own name ("How is Gemini doing?" / "How is Claude doing?"), so ratings for both firms are collected the same way.
+
+- **Record it on the work-log entry**, so the rating and the job sit together and the /vendors/ page can average them. Add an optional `--rating 1..5` (and `--rating-note "…"`) to `~/bin/claude_worklog_add.py`, following the `--vendor` pattern from toolkit `a618a62`:
+  - argparse `choices=range(1,6)`; validate the `--json` path too.
+  - Mirror the validation in `claude_jobs_render.py` (optional, must be an int 1–5 if present).
+  - Commit to `~/bin` and fast-forward `~/Code/xlab-co-toolkit`.
+- **No answer means no rating.** Never invent or default a score.
+- **Don't ask on trivial turns.** Ask once per logged job only.
+- **On /vendors/,** show each vendor's average rating per month, the count of ratings, and the latest note. Keep Dan's overall ratings (Anthropic 1/5 on 2026-11-28) as a separate "overall" line.
+- **Ask for this job too,** when you log it with `--vendor google` in §6.
+
 ## 7. Things that point at claude.gf.cx (leave working; retarget later)
 
 `~/bin`:
